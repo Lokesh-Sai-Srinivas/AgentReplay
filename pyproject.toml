@@ -3,7 +3,7 @@ requires = ["hatchling>=1.26"]
 build-backend = "hatchling.build"
 
 [project]
-name = "agentreplay"
+name = "agentreplaykit"
 version = "0.1.0"
 description = "Foundations for inspectable workflow checkpointing and safe recovery."
 readme = "README.md"

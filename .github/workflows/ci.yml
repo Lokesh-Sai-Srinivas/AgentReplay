@@ -49,7 +49,7 @@ jobs:
         run: |
           set -euo pipefail
           wheel_dir="$RUNNER_TEMP/agentreplay-wheel"
-          wheel="$(find "$wheel_dir" -maxdepth 1 -type f -name 'agentreplay-*.whl' -print -quit)"
+          wheel="$(find "$wheel_dir" -maxdepth 1 -type f -name 'agentreplaykit-*.whl' -print -quit)"
           if [[ -z "$wheel" ]]; then
             echo "No AgentReplay wheel found in $wheel_dir" >&2
             exit 1
@@ -74,7 +74,7 @@ jobs:
           if imported.is_relative_to(repository):
               raise SystemExit(f"Imported from repository source tree: {imported}")
 
-          version = importlib.metadata.version("agentreplay")
+          version = importlib.metadata.version("agentreplaykit")
           if version != agentreplay.__version__:
               raise SystemExit(
                   f"Distribution version {version} does not match module version "
@@ -87,5 +87,5 @@ jobs:
 
           print(f"Imported AgentReplay {version} from {imported}")
           print(f"Verified {len(agentreplay.__all__)} public exports")
-          print(f"Declared dependencies: {importlib.metadata.requires('agentreplay')}")
+          print(f"Declared dependencies: {importlib.metadata.requires('agentreplaykit')}")
           PY

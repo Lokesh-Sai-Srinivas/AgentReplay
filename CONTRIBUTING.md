@@ -77,14 +77,14 @@ $checkDir = Join-Path $env:TEMP ("agentreplay-import-" + [guid]::NewGuid().ToStr
 $wheelEnv = Join-Path $env:TEMP ("agentreplay-wheel-env-" + [guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Path $wheelDir, $checkDir | Out-Null
 python -m pip wheel . --no-deps --no-cache-dir --wheel-dir $wheelDir
-$wheel = Get-ChildItem $wheelDir -Filter "agentreplay-*.whl" | Select-Object -First 1
+$wheel = Get-ChildItem $wheelDir -Filter "agentreplaykit-*.whl" | Select-Object -First 1
 if (-not $wheel) { throw "No AgentReplay wheel was built" }
 python -m venv $wheelEnv
 $wheelPython = Join-Path $wheelEnv "Scripts\python.exe"
 & $wheelPython -m pip install $wheel.FullName
 Push-Location $checkDir
 try {
-    & $wheelPython -c "import agentreplay, importlib.metadata as m, pathlib, sys; root=pathlib.Path(sys.argv[1]).resolve(); origin=pathlib.Path(agentreplay.__file__).resolve(); assert not origin.is_relative_to(root), origin; assert m.version('agentreplay') == agentreplay.__version__; missing=[name for name in agentreplay.__all__ if not hasattr(agentreplay, name)]; assert not missing, missing; print('version:', agentreplay.__version__); print('import:', origin); print('public exports:', len(agentreplay.__all__)); print('dependencies:', m.requires('agentreplay'))" (Get-Location).Path
+    & $wheelPython -c "import agentreplay, importlib.metadata as m, pathlib, sys; root=pathlib.Path(sys.argv[1]).resolve(); origin=pathlib.Path(agentreplay.__file__).resolve(); assert not origin.is_relative_to(root), origin; assert m.version('agentreplaykit') == agentreplay.__version__; missing=[name for name in agentreplay.__all__ if not hasattr(agentreplay, name)]; assert not missing, missing; print('version:', agentreplay.__version__); print('import:', origin); print('public exports:', len(agentreplay.__all__)); print('dependencies:', m.requires('agentreplaykit'))" (Get-Location).Path
 } finally {
     Pop-Location
 }
@@ -104,13 +104,13 @@ wheel_dir="$(mktemp -d)"
 check_dir="$(mktemp -d)"
 wheel_env="$(mktemp -d)"
 python -m pip wheel . --no-deps --no-cache-dir --wheel-dir "$wheel_dir"
-wheel="$(find "$wheel_dir" -maxdepth 1 -name 'agentreplay-*.whl' -print -quit)"
+wheel="$(find "$wheel_dir" -maxdepth 1 -name 'agentreplaykit-*.whl' -print -quit)"
 test -n "$wheel"
 python -m venv "$wheel_env"
 "$wheel_env/bin/python" -m pip install "$wheel"
 (
   cd "$check_dir"
-  "$wheel_env/bin/python" -c 'import agentreplay, importlib.metadata as m, pathlib, sys; root=pathlib.Path(sys.argv[1]).resolve(); origin=pathlib.Path(agentreplay.__file__).resolve(); assert not origin.is_relative_to(root), origin; assert m.version("agentreplay") == agentreplay.__version__; missing=[name for name in agentreplay.__all__ if not hasattr(agentreplay, name)]; assert not missing, missing; print("version:", agentreplay.__version__); print("import:", origin); print("public exports:", len(agentreplay.__all__)); print("dependencies:", m.requires("agentreplay"))' "$PWD"
+  "$wheel_env/bin/python" -c 'import agentreplay, importlib.metadata as m, pathlib, sys; root=pathlib.Path(sys.argv[1]).resolve(); origin=pathlib.Path(agentreplay.__file__).resolve(); assert not origin.is_relative_to(root), origin; assert m.version("agentreplaykit") == agentreplay.__version__; missing=[name for name in agentreplay.__all__ if not hasattr(agentreplay, name)]; assert not missing, missing; print("version:", agentreplay.__version__); print("import:", origin); print("public exports:", len(agentreplay.__all__)); print("dependencies:", m.requires("agentreplaykit"))' "$PWD"
 )
 ```
 

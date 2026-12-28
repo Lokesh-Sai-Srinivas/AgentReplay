@@ -5,8 +5,10 @@ AgentReplay is a framework-independent Python library for explicit-step workflow
 ## Install
 
 ```powershell
-python -m pip install .
+python -m pip install agentreplaykit
 ```
+
+The distribution on PyPI is named `agentreplaykit`; the Python import package remains `agentreplay`.
 
 Python 3.11+ is required. For development, install `python -m pip install -e ".[dev]"`.
 To try the quickstart from a file, save it as `quickstart.py` and run
